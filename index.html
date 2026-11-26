@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive mathematical laboratory for the universal approximation theorem." />
+  <title>The Universal Approximator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to experiment</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow" data-i18n="brandEyebrow">MATH LAB / 01</p>
+          <h1 data-i18n="brandTitle">THE UNIVERSAL APPROXIMATOR</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="language-toggle" id="language-toggle" type="button" aria-pressed="false" aria-label="Switch language">EN <span>/</span> UA</button>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section class="intro-grid">
+        <div class="intro-copy">
+          <h2><span data-i18n="heroTitleOne">Approximate a function.</span><br><em data-i18n="heroTitleTwo">With a neural network.</em></h2>
+          <p class="lede" data-i18n="heroLead">Choose a target function, set the network size, and see how closely the network matches it.</p>
+          <div class="formula-ribbon" aria-label="Neural network approximation formula" data-i18n-aria-label="networkFormulaAria">
+            <math display="block" class="formula-display"><mrow><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>j</mi></msub><mi>σ</mi><mo>(</mo><mrow><msup><msub><mi>y</mi><mi>j</mi></msub><mi>T</mi></msup><mi>x</mi><mo>+</mo><msub><mi>θ</mi><mi>j</mi></msub></mrow><mo>)</mo></mrow></math>
+          </div>
+        </div>
+        <aside class="theorem-card">
+          <div class="card-index" data-i18n="theoremIndex">THEOREM</div>
+          <h3 data-i18n="theoremTitle">What the theorem says</h3>
+          <p data-i18n="theoremText">A neural network with a nonlinear activation can approximate any continuous function on a closed interval if it has enough hidden units.</p>
+          <div class="theorem-foot"><span class="math-chip" data-i18n="closedInterval">closed interval</span><span class="math-chip accent-chip" data-i18n="anyErrorLimit">any error limit</span><span class="math-chip" data-i18n="enoughUnits">enough hidden units</span></div>
+        </aside>
+      </section>
+
+      <section class="experiment-layout">
+        <aside class="control-panel panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow" data-i18n="specifyEyebrow">SPECIFY</p><h3 data-i18n="chooseFunction">Choose your function</h3></div>
+            <span class="step-number">01</span>
+          </div>
+          <label class="field-label" id="function-label" for="function-editor"><span data-i18n="targetExpression">Target expression</span> <span>f(x)</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">f(x) =</span>
+            <div id="function-editor" class="function-editor" contenteditable="true" role="textbox" aria-multiline="false" aria-describedby="expression-help" aria-label="Target expression f(x)" data-i18n-aria-label="targetExpressionAria" spellcheck="false">sin(π*x) + 0.25*cos(3*π*x)</div>
+            <input id="function-input" class="expression-source" type="hidden" value="sin(π*x) + 0.25*cos(3*π*x)" aria-hidden="true" tabindex="-1" />
+          </div>
+          <div class="preset-row" aria-label="Example target functions" data-i18n-aria-label="presetAria">
+            <button class="preset active" data-expression="sin(π*x) + 0.25*cos(3*π*x)" data-i18n="presetWave">WAVE</button>
+            <button class="preset" data-expression="x^3 - 0.35*x" data-i18n="presetCubic">CUBIC</button>
+            <button class="preset" data-expression="exp(-6*x^2)" data-i18n="presetBump">BUMP</button>
+            <button class="preset" data-expression="0.6*abs(x) + 0.1*cos(5*π*x)" data-i18n="presetKink">KINK</button>
+          </div>
+
+          <div class="keyboard" aria-label="Function editor keyboard" data-i18n-aria-label="keyboardAria">
+            <div class="keyboard-tabs" role="tablist" aria-label="Keyboard pages" data-i18n-aria-label="keyboardTabsAria">
+              <button class="keyboard-tab active" type="button" role="tab" aria-selected="true" aria-controls="keyboard-common" data-keyboard-tab="common" data-i18n="keyboardCommon">COMMON</button>
+              <button class="keyboard-tab" type="button" role="tab" aria-selected="false" aria-controls="keyboard-advanced" data-keyboard-tab="advanced" data-i18n="keyboardAdvanced">ADVANCED</button>
+              <button class="keyboard-tab" type="button" role="tab" aria-selected="false" aria-controls="keyboard-symbols" data-keyboard-tab="symbols" data-i18n="keyboardSymbols">SYMBOLS</button>
+            </div>
+              <div class="keyboard-page active" id="keyboard-common" role="tabpanel" data-keyboard-page>
+              <div class="key-row function-key-row"><button data-key="sin(">sin</button><button data-key="cos(">cos</button><button data-key="tan(">tan</button><button data-key="exp(">exp</button><button data-key="sqrt(">√</button><button data-key="abs(">|x|</button></div>
+              <div class="key-row"><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/">÷</button><button data-key="(">(</button><button data-key=")">)</button><button data-key=",">,</button></div>
+              <div class="key-row"><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*">×</button><button data-key="^">xʸ</button><button data-action="backspace">⌫</button></div>
+              <div class="key-row"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-">−</button><button data-key="π">π</button><button data-key="e">e</button><button data-key="x">x</button></div>
+              <div class="key-row"><button data-key="0">0</button><button data-key=".">.</button><button data-key="+">+</button><button class="key-clear" data-action="clear" data-i18n="clear">CLEAR</button></div>
+            </div>
+              <div class="keyboard-page" id="keyboard-advanced" role="tabpanel" data-keyboard-page hidden>
+              <div class="key-row function-key-row"><button data-key="log(">log</button><button data-key="ln(">ln</button><button data-key="log10(">log₁₀</button><button data-key="cbrt(">∛</button><button data-key="tanh(">tanh</button><button data-key="sigmoid(">σ</button></div>
+              <div class="key-row function-key-row"><button data-key="sinh(">sinh</button><button data-key="cosh(">cosh</button><button data-key="asin(">asin</button><button data-key="acos(">acos</button><button data-key="atan(">atan</button></div>
+              <div class="key-row function-key-row"><button data-key="min(">min</button><button data-key="max(">max</button><button data-key="(">(</button><button data-key=")">)</button><button data-key=",">,</button><button data-action="backspace">⌫</button></div>
+              <p class="keyboard-note" data-i18n="advancedKeyboardNote">min and max take two arguments, e.g. min(x, 0).</p>
+            </div>
+              <div class="keyboard-page" id="keyboard-symbols" role="tabpanel" data-keyboard-page hidden>
+              <div class="key-row function-key-row"><button data-key="π">π</button><button data-key="e">e</button><button data-key="tau">τ</button><button data-key="phi">φ</button><button data-key="x">x</button></div>
+              <div class="key-row"><button data-key="+">+</button><button data-key="-">−</button><button data-key="*">×</button><button data-key="/">÷</button><button data-key="^">xʸ</button><button data-key=",">,</button></div>
+              <div class="key-row"><button data-key="(">(</button><button data-key=")">)</button><button data-action="backspace">⌫</button><button class="key-clear" data-action="clear" data-i18n="clear">CLEAR</button></div>
+              <p class="keyboard-note" data-i18n="symbolsKeyboardNote">The power key opens a superscript; the next operator closes it.</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="capacityEyebrow">NETWORK</p><h3 data-i18n="shapeNetwork">Set the network</h3></div><span class="step-number">02</span></div>
+          <div class="control-group">
+            <div class="range-meta"><label for="units-range" data-i18n="hiddenUnits">Hidden units</label><output id="units-value" for="units-range">24</output></div>
+            <input id="units-range" type="range" min="4" max="64" value="24" step="4" />
+            <div class="range-ends"><span data-i18n="coarse">4 · coarse</span><span data-i18n="dense">64 · dense</span></div>
+          </div>
+          <div class="control-group">
+            <div class="range-meta"><label for="epochs-range" data-i18n="epochs">Training passes</label><output id="epochs-value" for="epochs-range">400</output></div>
+            <input id="epochs-range" type="range" min="50" max="1200" value="400" step="50" />
+            <div class="range-ends"><span data-i18n="quick">50 · quick</span><span data-i18n="careful">1200 · careful</span></div>
+            <p class="control-help" data-i18n="epochsHelp">More passes give the weights more chances to reduce the error.</p>
+          </div>
+          <div class="select-grid">
+            <label><span data-i18n="activation">Activation</span><select id="activation-select"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="leaky_relu">Leaky ReLU</option><option value="sigmoid">sigmoid</option><option value="softplus">softplus</option><option value="sine">sine</option><option value="elu">ELU</option></select></label>
+            <label><span data-i18n="weightDecay">Weight decay</span><select id="decay-select"><option value="0.0001" data-i18n="light">light</option><option value="0.001" selected data-i18n="balanced">balanced</option><option value="0.01" data-i18n="strong">strong</option></select></label>
+          </div>
+          <button class="train-button" id="train-button"><span data-i18n="fitNetwork">TRAIN NETWORK</span></button>
+        </aside>
+
+        <div class="visual-column">
+          <section class="chart-panel panel">
+            <div class="chart-toolbar">
+              <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="liveReadout">LIVE READOUT</p><h3 data-i18n="approximationTitle">Approximation in function space</h3></div><div class="graph-controls" aria-label="Graph controls" data-i18n-aria-label="graphControlsAria"><button type="button" class="graph-button graph-pan" id="pan-left" aria-label="Move graph left" data-i18n-aria-label="panLeftAria">LEFT</button><button type="button" class="graph-button" id="zoom-out" aria-label="Zoom out" data-i18n-aria-label="zoomOutAria">−</button><output id="zoom-value">1×</output><button type="button" class="graph-button" id="zoom-in" aria-label="Zoom in" data-i18n-aria-label="zoomInAria">+</button><button type="button" class="graph-button graph-pan" id="pan-right" aria-label="Move graph right" data-i18n-aria-label="panRightAria">RIGHT</button><button type="button" class="graph-reset" id="zoom-reset" data-i18n="resetView">RESET</button></div></div>
+              <div class="legend"><span><i class="legend-line target-line"></i> <span data-i18n="targetLegend">target f(x)</span></span><span><i class="legend-line model-line"></i> <span data-i18n="networkLegend">network G(x)</span></span></div>
+            </div>
+            <div class="chart-wrap"><canvas id="function-chart" aria-label="Chart comparing the target function and neural network approximation" data-i18n-aria-label="chartAria" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight"></canvas><div class="chart-axis-label y-label" data-i18n="outputAxis">OUTPUT</div><div class="chart-axis-label x-label" data-i18n="inputAxis">INPUT x</div><div class="chart-inspector" id="chart-inspector" aria-live="polite"><span class="inspector-label" data-i18n="pointInspector">POINT INSPECTOR</span><div class="inspector-values"><span><b>x</b> <strong id="cursor-x">0.000</strong></span><span><i class="inspector-swatch target-line"></i><b>f(x)</b> <strong id="cursor-target">0.000</strong></span><span><i class="inspector-swatch model-line"></i><b>f̂(x)</b> <strong id="cursor-model">0.000</strong></span><span><b>|Δ|</b> <strong id="cursor-error">0.000</strong></span></div></div></div>
+            <div class="chart-footer"><span id="axis-left">−1</span><span id="axis-center">0</span><span id="axis-right">+1</span><span class="chart-note" data-i18n="chartNote">161 points · hover or drag to inspect</span></div>
+          </section>
+
+          <section class="metrics-row" aria-label="Approximation metrics" data-i18n-aria-label="metricsAria" aria-live="polite">
+            <div class="metric-card"><span class="metric-label">RMSE</span><strong id="rmse-value">—</strong><span class="metric-caption" data-i18n="rmseCaption">root mean square error</span></div>
+            <div class="metric-card"><span class="metric-label" data-i18n="maxError">MAX ERROR</span><strong id="max-error-value">—</strong><span class="metric-caption" data-i18n="maxErrorCaption">worst point on domain</span></div>
+            <div class="metric-card"><span class="metric-label" data-i18n="parameters">PARAMETERS</span><strong id="params-value">—</strong><span class="metric-caption" data-i18n="parametersCaption">learned coefficients</span></div>
+            <div class="metric-card confidence"><span class="metric-label" data-i18n="fitQuality">FIT QUALITY</span><strong id="quality-value" data-i18n="ready">READY</strong><span class="metric-caption" id="quality-caption" data-i18n="pressFit">press fit to begin</span></div>
+          </section>
+
+          <section class="network-panel panel">
+            <div class="network-header"><div class="panel-heading compact"><div><p class="eyebrow" data-i18n="internalMechanism">NETWORK</p><h3 data-i18n="fromInput">How the network is built</h3></div></div><div class="network-equation"><span>x</span><span class="node-coral">σ(<i>y</i><sub>j</sub><sup>T</sup>x + <i>θ</i><sub>j</sub>)</span><span class="node-blue"><i>α</i><sub>j</sub></span><span>G(x)</span></div></div>
+            <div class="network-canvas-wrap"><canvas id="network-canvas" aria-label="Diagram of the one hidden layer neural network" data-i18n-aria-label="networkAria"></canvas><div class="network-tooltip" id="network-tooltip" role="status" aria-live="polite"></div><div class="network-caption"><span class="pulse-key"></span> <span data-i18n="networkCaption">Line opacity shows the output weight · hover a neuron to inspect it</span></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="explain-grid">
+        <div class="explain-copy"><p class="eyebrow coral" data-i18n="mathView">THE THEOREM</p><h2><span data-i18n="theoremExplainerOne">What the theorem</span><br><em data-i18n="theoremExplainerTwo">says.</em></h2><p data-i18n="mathIntroOne">A continuous function changes without jumps. Here we use the interval [−1, 1], so the input range is fixed.</p><p data-i18n="mathIntroTwo">Each hidden neuron computes one simple feature. The output layer multiplies these features by learned weights and adds them. With enough neurons, the result can be close to the target function.</p><div class="proof-note"><span class="proof-mark">∴</span><div class="proof-copy"><strong data-i18n="promiseTitle">The approximation guarantee</strong><math display="block" class="proof-math" aria-label="For every positive epsilon, there exist hidden units and weights such that the maximum error is less than epsilon" data-i18n-aria-label="proofFormulaAria"><mrow><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mo>∃</mo><mi>m</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>:</mo><msub><mrow><mo>‖</mo><mi>f</mi><mo>−</mo><mover><mi>f</mi><mo>^</mo></mover><mo>‖</mo></mrow><mi>∞</mi></msub><mo>&lt;</mo><mi>ε</mi></mrow></math><p data-i18n="promiseText">For any error limit ε > 0, there is a network wide enough to stay within that limit on the whole interval.</p></div></div></div>
+        <div class="concept-stack">
+          <div class="walkthrough-card"><div class="walkthrough-top"><p class="eyebrow" data-i18n="walkthroughEyebrow">THE FORMULA</p><span class="epsilon-badge">ε</span></div><math display="block" class="walkthrough-equation"><mrow><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>j</mi></msub><mi>σ</mi><mo>(</mo><msup><msub><mi>y</mi><mi>j</mi></msub><mi>T</mi></msup><mi>x</mi><mo>+</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>)</mo></mrow></math><p data-i18n="walkthroughText">G is the network output. Each neuron computes σ(yⱼᵀx + θⱼ), and αⱼ controls its contribution.</p></div>
+          <article class="concept-card"><div class="concept-number">01</div><div><h3 data-i18n="conceptOneTitle">Nonlinearity adds flexibility</h3><p data-i18n="conceptOneText">If every layer were linear, the network could only represent a linear function. The activation function lets it model curves.</p></div></article>
+          <article class="concept-card"><div class="concept-number">02</div><div><h3 data-i18n="conceptTwoTitle">More units give more detail</h3><p data-i18n="conceptTwoText">Adding hidden units gives the network more features to combine.</p></div></article>
+          <article class="concept-card"><div class="concept-number">03</div><div><h3 data-i18n="conceptThreeTitle">The goal is a good fit</h3><p data-i18n="conceptThreeText">The network is trained on sample points, then checked across the interval.</p></div></article>
+          <article class="concept-card"><div class="concept-number">04</div><div><h3 data-i18n="conceptFourTitle">ε is the error limit</h3><p data-i18n="conceptFourText">The theorem says the error can be made as small as needed by using enough hidden units.</p></div></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span data-i18n="footerTitle">THE UNIVERSAL APPROXIMATOR</span><span data-i18n="footerMade">2026</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

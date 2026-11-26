@@ -1,0 +1,89 @@
+"""HTTP entry point for The Universal Approximator.
+
+Run with ``python server.py`` and open http://127.0.0.1:8000.  The standard
+library server keeps the project dependency-free while exposing the Python
+neural network to the existing browser UI through one small JSON endpoint.
+"""
+
+from __future__ import annotations
+
+import json
+import mimetypes
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+from neural_network import ExpressionError, fit_expression
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+class AppHandler(BaseHTTPRequestHandler):
+    server_version = "UniversalApproximator/1.0"
+
+    def _send_json(self, payload: dict[str, object], status: HTTPStatus = HTTPStatus.OK) -> None:
+        body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:  # noqa: N802 - required by BaseHTTPRequestHandler
+        path = urlparse(self.path).path
+        if path == "/api/health":
+            self._send_json({"ok": True})
+            return
+        relative = "index.html" if path in {"", "/"} else path.lstrip("/")
+        file_path = (ROOT / relative).resolve()
+        if ROOT not in file_path.parents and file_path != ROOT:
+            self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+            return
+        if not file_path.is_file():
+            self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+            return
+        body = file_path.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mimetypes.guess_type(file_path.name)[0] or "application/octet-stream")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self) -> None:  # noqa: N802 - required by BaseHTTPRequestHandler
+        if urlparse(self.path).path != "/api/fit":
+            self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 1_000_000:
+                raise ValueError("Request body is missing or too large")
+            payload = json.loads(self.rfile.read(length))
+            result = fit_expression(
+                str(payload.get("expression", "")),
+                units=int(payload.get("units", 24)),
+                epochs=int(payload.get("epochs", 400)),
+                activation=str(payload.get("activation", "tanh")),
+                decay=float(payload.get("decay", 0.001)),
+                samples=int(payload.get("samples", 161)),
+                seed=int(payload.get("seed", 42)),
+            )
+        except (ValueError, TypeError, json.JSONDecodeError, ExpressionError, OverflowError) as error:
+            self._send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            return
+        self._send_json(result)
+
+    def log_message(self, _format: str, *_args: object) -> None:
+        return
+
+
+def main() -> None:
+    address = ("127.0.0.1", 8000)
+    print(f"Universal Approximator running at http://{address[0]}:{address[1]}")
+    ThreadingHTTPServer(address, AppHandler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()
