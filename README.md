@@ -8,7 +8,7 @@ An interactive explanation of the universal approximation theorem.
 - `neural_network.py` contains the safe expression evaluator and the complete one-hidden-layer network implementation.
 - `server.py` serves the UI and exposes `POST /api/fit` to run training in Python.
 
-The network supports tanh, ReLU, Leaky ReLU, sigmoid, softplus, sine, and ELU
+The network supports tanh, ReLU, Leaky ReLU, sigmoid, softplus, GELU, sine, and ELU
 activations.
 
 ## Run

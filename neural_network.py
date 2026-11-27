@@ -30,6 +30,21 @@ def _softplus(value: float) -> float:
     return math.log1p(math.exp(value))
 
 
+def _gelu(value: float) -> float:
+    """The common tanh approximation to the Gaussian error linear unit."""
+    scale = math.sqrt(2.0 / math.pi)
+    inner = scale * (value + 0.044715 * value ** 3)
+    return 0.5 * value * (1.0 + math.tanh(inner))
+
+
+def _gelu_derivative(input_value: float) -> float:
+    scale = math.sqrt(2.0 / math.pi)
+    inner = scale * (input_value + 0.044715 * input_value ** 3)
+    hyperbolic_tangent = math.tanh(inner)
+    inner_derivative = scale * (1.0 + 3.0 * 0.044715 * input_value ** 2)
+    return 0.5 * (1.0 + hyperbolic_tangent) + 0.5 * input_value * (1.0 - hyperbolic_tangent ** 2) * inner_derivative
+
+
 FUNCTIONS: dict[str, Callable[..., float]] = {
     "sin": math.sin,
     "cos": math.cos,
@@ -131,6 +146,8 @@ def _activation(name: str) -> tuple[Callable[[float], float], Callable[[float, f
         return _sigmoid, lambda value, _input: value * (1.0 - value)
     if name == "softplus":
         return _softplus, lambda _value, input_value: _sigmoid(input_value)
+    if name == "gelu":
+        return _gelu, lambda _value, input_value: _gelu_derivative(input_value)
     if name == "sine":
         return math.sin, lambda _value, input_value: math.cos(input_value)
     if name == "elu":

@@ -56,10 +56,10 @@
             <input id="function-input" class="expression-source" type="hidden" value="sin(π*x) + 0.25*cos(3*π*x)" aria-hidden="true" tabindex="-1" />
           </div>
           <div class="preset-row" aria-label="Example target functions" data-i18n-aria-label="presetAria">
-            <button class="preset active" data-expression="sin(π*x) + 0.25*cos(3*π*x)" data-i18n="presetWave">WAVE</button>
+            <button class="preset active" data-expression="sin(π*x) + 0.25*cos(3*π*x)" data-i18n="presetWave">TRIGONOMETRIC</button>
             <button class="preset" data-expression="x^3 - 0.35*x" data-i18n="presetCubic">CUBIC</button>
-            <button class="preset" data-expression="exp(-6*x^2)" data-i18n="presetBump">BUMP</button>
-            <button class="preset" data-expression="0.6*abs(x) + 0.1*cos(5*π*x)" data-i18n="presetKink">KINK</button>
+            <button class="preset" data-expression="exp(-6*x^2)" data-i18n="presetBump">GAUSSIAN</button>
+            <button class="preset" data-expression="0.6*abs(x) + 0.1*cos(5*π*x)" data-i18n="presetKink">RIPPLED W-CURVE</button>
           </div>
 
           <div class="keyboard" aria-label="Function editor keyboard" data-i18n-aria-label="keyboardAria">
@@ -103,7 +103,7 @@
             <p class="control-help" data-i18n="epochsHelp">More passes give the weights more chances to reduce the error.</p>
           </div>
           <div class="select-grid">
-            <label><span data-i18n="activation">Activation</span><select id="activation-select"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="leaky_relu">Leaky ReLU</option><option value="sigmoid">sigmoid</option><option value="softplus">softplus</option><option value="sine">sine</option><option value="elu">ELU</option></select></label>
+            <label><span data-i18n="activation">Activation</span><select id="activation-select"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="leaky_relu">Leaky ReLU</option><option value="sigmoid">sigmoid</option><option value="softplus">softplus</option><option value="gelu">GELU</option><option value="sine">sine</option><option value="elu">ELU</option></select></label>
             <label><span data-i18n="weightDecay">Weight decay</span><select id="decay-select"><option value="0.0001" data-i18n="light">light</option><option value="0.001" selected data-i18n="balanced">balanced</option><option value="0.01" data-i18n="strong">strong</option></select></label>
           </div>
           <button class="train-button" id="train-button"><span data-i18n="fitNetwork">TRAIN NETWORK</span></button>
