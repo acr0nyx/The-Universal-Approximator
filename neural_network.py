@@ -9,6 +9,10 @@ from typing import Callable, Iterable
 
 DOMAIN = (-1.0, 1.0)
 DEFAULT_SAMPLES = 161
+CONSTANT_NAMES = {"x", "pi", "e", "tau", "phi"}
+MAX_EXPRESSION_LENGTH = 300
+# samples * units * epochs: keeps one request to roughly ten seconds of pure-Python work.
+MAX_TRAINING_WORK = 40_000_000
 FUNCTION_NAMES = {
     "sin", "cos", "tan", "sinh", "cosh", "tanh", "asin", "acos", "atan",
     "exp", "log", "ln", "log10", "abs", "sqrt", "cbrt", "sigmoid",
@@ -68,21 +72,29 @@ FUNCTIONS: dict[str, Callable[..., float]] = {
 
 class Expression:
     def __init__(self, source: str) -> None:
-        self.source = source.strip().replace("π", "pi").replace("^", "**")
+        self.source = source.strip().lower().replace("π", "pi").replace("^", "**")
         if not self.source:
             raise ExpressionError("Expression is empty")
+        if len(self.source) > MAX_EXPRESSION_LENGTH:
+            raise ExpressionError("Expression is too long")
         try:
             tree = ast.parse(self.source, mode="eval")
-        except SyntaxError as error:
+        except (SyntaxError, ValueError, RecursionError, MemoryError) as error:
             raise ExpressionError("Invalid expression") from error
         self.tree = tree.body
-        self._validate(self.tree)
+        try:
+            self._validate(self.tree)
+        except RecursionError as error:
+            raise ExpressionError("Expression is too complex") from error
 
     def _validate(self, node: ast.AST) -> None:
-        if isinstance(node, (ast.Constant, ast.Name)):
-            if isinstance(node, ast.Constant) and not isinstance(node.value, (int, float)):
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
                 raise ExpressionError("Only numeric constants are allowed")
-            if isinstance(node, ast.Name) and node.id not in {"x", "pi", "e", "tau", "phi"} | FUNCTION_NAMES:
+            return
+        if isinstance(node, ast.Name):
+            # Function names are only valid as calls such as sin(x), never as bare values.
+            if node.id not in CONSTANT_NAMES:
                 raise ExpressionError(f"Unknown name: {node.id}")
             return
         if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow)):
@@ -119,7 +131,10 @@ class Expression:
                 return left * right
             if isinstance(node.op, ast.Div):
                 return left / right
-            return left ** right
+            result = left ** right
+            if isinstance(result, complex):
+                raise ArithmeticError("complex result")
+            return result
         if isinstance(node, ast.Call):
             values = [self._evaluate(argument, x) for argument in node.args]
             return min(values) if node.func.id == "min" and values else max(values) if node.func.id == "max" and values else FUNCTIONS[node.func.id](*values)
@@ -128,7 +143,7 @@ class Expression:
     def __call__(self, x: float) -> float:
         try:
             value = self._evaluate(self.tree, x)
-        except (ArithmeticError, OverflowError, ValueError) as error:
+        except (ArithmeticError, ValueError, TypeError) as error:
             raise ExpressionError("Expression is not finite here") from error
         if not math.isfinite(value):
             raise ExpressionError("Expression is not finite here")
@@ -163,10 +178,13 @@ class NeuralNetwork:
     activation: str = "tanh"
     decay: float = 0.001
     seed: int = 42
+    learning_rate: float = 1.0
 
     def __post_init__(self) -> None:
         if not 1 <= self.units <= 128:
             raise ValueError("units must be between 1 and 128")
+        if not 0.1 <= self.learning_rate <= 2:
+            raise ValueError("learning_rate must be between 0.1 and 2")
         self._activate, self._derivative = _activation(self.activation)
         randomizer = random.Random(self.seed)
         self.w: list[float] = []
@@ -250,7 +268,7 @@ class NeuralNetwork:
                     gradients["b"][index] += hidden_gradient
 
             for key, values in (("a", self.a), ("w", self.w), ("b", self.b)):
-                rate = rates["a"] if key == "a" else rates["hidden"]
+                rate = (rates["a"] if key == "a" else rates["hidden"]) * self.learning_rate
                 for index, value in enumerate(values):
                     gradient = gradients[key][index] * (2.0 / len(points)) + self.decay * value
                     moments[key][index] = beta1 * moments[key][index] + (1.0 - beta1) * gradient
@@ -268,7 +286,7 @@ class NeuralNetwork:
         return {"units": self.units, "activation": self.activation, "w": self.w, "b": self.b, "a": self.a}
 
 
-def fit_expression(expression: str, *, units: int = 24, epochs: int = 400, activation: str = "tanh", decay: float = 0.001, samples: int = DEFAULT_SAMPLES, seed: int = 42) -> dict[str, object]:
+def fit_expression(expression: str, *, units: int = 24, epochs: int = 400, activation: str = "tanh", decay: float = 0.001, samples: int = DEFAULT_SAMPLES, seed: int = 42, learning_rate: float = 1.0) -> dict[str, object]:
     """Evaluate a target function, train a network, and return JSON-safe data."""
     if samples < 2 or samples > 1000:
         raise ValueError("samples must be between 2 and 1000")
@@ -276,12 +294,16 @@ def fit_expression(expression: str, *, units: int = 24, epochs: int = 400, activ
         raise ValueError("epochs must be between 1 and 5000")
     if decay < 0 or decay > 1:
         raise ValueError("decay must be between 0 and 1")
+    if not 0.1 <= learning_rate <= 2:
+        raise ValueError("learning_rate must be between 0.1 and 2")
+    if samples * max(units, 1) * epochs > MAX_TRAINING_WORK:
+        raise ValueError("samples × units × epochs is too large; reduce the units or the training passes")
     target = Expression(expression)
     points = []
     for index in range(samples):
         x = DOMAIN[0] + (DOMAIN[1] - DOMAIN[0]) * index / (samples - 1)
         points.append((x, target(x)))
-    model = NeuralNetwork(units=units, activation=activation, decay=decay, seed=seed)
+    model = NeuralNetwork(units=units, activation=activation, decay=decay, learning_rate=learning_rate, seed=seed)
     model.train(points, epochs)
     errors = [abs(model.predict(x) - y) for x, y in points]
     return {

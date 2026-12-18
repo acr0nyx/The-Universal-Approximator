@@ -4,23 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="An interactive mathematical laboratory for the universal approximation theorem." />
+  <meta name="theme-color" content="#f5f7f8" />
   <title>The Universal Approximator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to experiment</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
         <div>
-          <p class="eyebrow" data-i18n="brandEyebrow">MATH LAB / 01</p>
           <h1 data-i18n="brandTitle">THE UNIVERSAL APPROXIMATOR</h1>
         </div>
       </div>
+      <nav class="site-nav" aria-label="Page sections" data-i18n-aria-label="sectionNavigation">
+        <a href="#experiment" data-i18n="navLab">THE LAB</a>
+        <a href="#theorem" data-i18n="navIdea">THE IDEA</a>
+        <a href="#ocr-lab" data-i18n="navOcr">OCR</a>
+        <a href="#engineering-lab" data-i18n="navPhysics">PHYSICS</a>
+      </nav>
       <div class="header-actions">
         <button class="language-toggle" id="language-toggle" type="button" aria-pressed="false" aria-label="Switch language">EN <span>/</span> UA</button>
       </div>
@@ -29,21 +35,39 @@
     <main id="workspace">
       <section class="intro-grid">
         <div class="intro-copy">
+          <p class="eyebrow hero-eyebrow" data-i18n="heroEyebrow">AN INTERACTIVE FIELD GUIDE TO NEURAL NETWORKS</p>
           <h2><span data-i18n="heroTitleOne">Approximate a function.</span><br><em data-i18n="heroTitleTwo">With a neural network.</em></h2>
           <p class="lede" data-i18n="heroLead">Choose a target function, set the network size, and see how closely the network matches it.</p>
+          <div class="hero-actions">
+            <a class="hero-button hero-button-primary" href="#experiment"><span data-i18n="heroPrimary">START THE EXPERIMENT</span><span aria-hidden="true">↘</span></a>
+            <a class="hero-button hero-button-quiet" href="#theorem" data-i18n="heroSecondary">THE IDEA, IN 90 SECONDS</a>
+          </div>
           <div class="formula-ribbon" aria-label="Neural network approximation formula" data-i18n-aria-label="networkFormulaAria">
             <math display="block" class="formula-display"><mrow><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>j</mi></msub><mi>σ</mi><mo>(</mo><mrow><msup><msub><mi>y</mi><mi>j</mi></msub><mi>T</mi></msup><mi>x</mi><mo>+</mo><msub><mi>θ</mi><mi>j</mi></msub></mrow><mo>)</mo></mrow></math>
           </div>
         </div>
         <aside class="theorem-card">
-          <div class="card-index" data-i18n="theoremIndex">THEOREM</div>
-          <h3 data-i18n="theoremTitle">What the theorem says</h3>
-          <p data-i18n="theoremText">A neural network with a nonlinear activation can approximate any continuous function on a closed interval if it has enough hidden units.</p>
+          <div class="card-index" data-i18n="theoremIndex">THE IDEA / 01</div>
+          <h3 data-i18n="theoremTitle">A guarantee about capacity.</h3>
+          <p data-i18n="theoremText">For any continuous curve on a closed interval and any error bound ε, a one-hidden-layer network can get closer—if it has enough units.</p>
+          <div class="theorem-graphic" aria-hidden="true">
+            <svg viewBox="0 0 360 112" preserveAspectRatio="none">
+              <path class="spark-grid" d="M0 27H360M0 56H360M0 85H360M60 0V112M120 0V112M180 0V112M240 0V112M300 0V112" />
+              <path class="spark-curve spark-target" d="M0 82 C30 82 35 25 68 26 S105 88 135 83 165 32 195 37 220 78 250 76 285 24 318 28 340 66 360 58" />
+              <path class="spark-curve spark-fit" d="M0 85 C30 78 39 31 68 29 S106 82 135 80 165 38 195 39 222 73 250 72 286 29 318 31 342 62 360 60" />
+            </svg>
+            <span data-i18n="theoremGraphicLabel">A weighted sum of simple responses</span>
+          </div>
           <div class="theorem-foot"><span class="math-chip" data-i18n="closedInterval">closed interval</span><span class="math-chip accent-chip" data-i18n="anyErrorLimit">any error limit</span><span class="math-chip" data-i18n="enoughUnits">enough hidden units</span></div>
+          <p class="theorem-caveat" data-i18n="theoremCaveat">It says a good fit exists. Training is how we try to find it.</p>
         </aside>
       </section>
 
-      <section class="experiment-layout">
+      <div class="section-intro experiment-intro">
+        <div><p class="eyebrow section-kicker" data-i18n="experimentEyebrow">01 / THE PLAYGROUND</p><h2 data-i18n="experimentTitle">Give the network a curve to chase.</h2></div>
+        <p data-i18n="experimentLead">Change the target, add capacity, and fit. Then drag across the plot to compare the two curves point by point.</p>
+      </div>
+      <section class="experiment-layout" id="experiment">
         <aside class="control-panel panel">
           <div class="panel-heading">
             <div><p class="eyebrow" data-i18n="specifyEyebrow">SPECIFY</p><h3 data-i18n="chooseFunction">Choose your function</h3></div>
@@ -60,6 +84,7 @@
             <button class="preset" data-expression="x^3 - 0.35*x" data-i18n="presetCubic">CUBIC</button>
             <button class="preset" data-expression="exp(-6*x^2)" data-i18n="presetBump">GAUSSIAN</button>
             <button class="preset" data-expression="0.6*abs(x) + 0.1*cos(5*π*x)" data-i18n="presetKink">RIPPLED W-CURVE</button>
+            <button class="preset-shuffle" id="shuffle-function" type="button"><span aria-hidden="true">✳</span> <span data-i18n="shuffleFunction">Surprise me</span></button>
           </div>
 
           <div class="keyboard" aria-label="Function editor keyboard" data-i18n-aria-label="keyboardAria">
@@ -105,6 +130,9 @@
           <div class="select-grid">
             <label><span data-i18n="activation">Activation</span><select id="activation-select"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="leaky_relu">Leaky ReLU</option><option value="sigmoid">sigmoid</option><option value="softplus">softplus</option><option value="gelu">GELU</option><option value="sine">sine</option><option value="elu">ELU</option></select></label>
             <label><span data-i18n="weightDecay">Weight decay</span><select id="decay-select"><option value="0.0001" data-i18n="light">light</option><option value="0.001" selected data-i18n="balanced">balanced</option><option value="0.01" data-i18n="strong">strong</option></select></label>
+            <label><span data-i18n="learningRate">Learning rate</span><select id="learning-rate-select"><option value="0.5">0.5×</option><option value="1" selected data-i18n="recommendedRate">1× · recommended</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+            <label><span data-i18n="samplePoints">Training points</span><select id="sample-count-select"><option value="81">81</option><option value="161" selected data-i18n="recommendedSamples">161 · recommended</option><option value="321">321</option></select></label>
+            <label><span data-i18n="randomSeed">Random seed</span><input id="seed-input" type="number" min="0" max="2147483647" value="42" /></label>
           </div>
           <button class="train-button" id="train-button"><span data-i18n="fitNetwork">TRAIN NETWORK</span></button>
         </aside>
@@ -112,11 +140,11 @@
         <div class="visual-column">
           <section class="chart-panel panel">
             <div class="chart-toolbar">
-              <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="liveReadout">LIVE READOUT</p><h3 data-i18n="approximationTitle">Approximation in function space</h3></div><div class="graph-controls" aria-label="Graph controls" data-i18n-aria-label="graphControlsAria"><button type="button" class="graph-button graph-pan" id="pan-left" aria-label="Move graph left" data-i18n-aria-label="panLeftAria">LEFT</button><button type="button" class="graph-button" id="zoom-out" aria-label="Zoom out" data-i18n-aria-label="zoomOutAria">−</button><output id="zoom-value">1×</output><button type="button" class="graph-button" id="zoom-in" aria-label="Zoom in" data-i18n-aria-label="zoomInAria">+</button><button type="button" class="graph-button graph-pan" id="pan-right" aria-label="Move graph right" data-i18n-aria-label="panRightAria">RIGHT</button><button type="button" class="graph-reset" id="zoom-reset" data-i18n="resetView">RESET</button></div></div>
+              <div class="panel-heading compact"><div><p class="eyebrow" data-i18n="liveReadout">LIVE READOUT</p><h3 data-i18n="approximationTitle">Approximation in function space</h3></div><div class="graph-controls" aria-label="Graph controls" data-i18n-aria-label="graphControlsAria"><button type="button" class="graph-button graph-pan" id="pan-left" aria-label="Move graph left" data-i18n-aria-label="panLeftAria">←</button><button type="button" class="graph-button" id="zoom-out" aria-label="Zoom out" data-i18n-aria-label="zoomOutAria">−</button><output id="zoom-value">1×</output><button type="button" class="graph-button" id="zoom-in" aria-label="Zoom in" data-i18n-aria-label="zoomInAria">+</button><button type="button" class="graph-button graph-pan" id="pan-right" aria-label="Move graph right" data-i18n-aria-label="panRightAria">→</button><button type="button" class="graph-reset" id="zoom-reset" data-i18n="resetView">RESET</button></div></div>
               <div class="legend"><span><i class="legend-line target-line"></i> <span data-i18n="targetLegend">target f(x)</span></span><span><i class="legend-line model-line"></i> <span data-i18n="networkLegend">network G(x)</span></span></div>
             </div>
             <div class="chart-wrap"><canvas id="function-chart" aria-label="Chart comparing the target function and neural network approximation" data-i18n-aria-label="chartAria" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight"></canvas><div class="chart-axis-label y-label" data-i18n="outputAxis">OUTPUT</div><div class="chart-axis-label x-label" data-i18n="inputAxis">INPUT x</div><div class="chart-inspector" id="chart-inspector" aria-live="polite"><span class="inspector-label" data-i18n="pointInspector">POINT INSPECTOR</span><div class="inspector-values"><span><b>x</b> <strong id="cursor-x">0.000</strong></span><span><i class="inspector-swatch target-line"></i><b>f(x)</b> <strong id="cursor-target">0.000</strong></span><span><i class="inspector-swatch model-line"></i><b>f̂(x)</b> <strong id="cursor-model">0.000</strong></span><span><b>|Δ|</b> <strong id="cursor-error">0.000</strong></span></div></div></div>
-            <div class="chart-footer"><span id="axis-left">−1</span><span id="axis-center">0</span><span id="axis-right">+1</span><span class="chart-note" data-i18n="chartNote">161 points · hover or drag to inspect</span></div>
+            <div class="chart-footer"><span id="axis-left">−1</span><span id="axis-center">0</span><span id="axis-right">+1</span><span class="chart-note" id="chart-note" data-i18n="chartNote">161 points · hover or drag to inspect</span></div>
           </section>
 
           <section class="metrics-row" aria-label="Approximation metrics" data-i18n-aria-label="metricsAria" aria-live="polite">
@@ -128,12 +156,75 @@
 
           <section class="network-panel panel">
             <div class="network-header"><div class="panel-heading compact"><div><p class="eyebrow" data-i18n="internalMechanism">NETWORK</p><h3 data-i18n="fromInput">How the network is built</h3></div></div><div class="network-equation"><span>x</span><span class="node-coral">σ(<i>y</i><sub>j</sub><sup>T</sup>x + <i>θ</i><sub>j</sub>)</span><span class="node-blue"><i>α</i><sub>j</sub></span><span>G(x)</span></div></div>
-            <div class="network-canvas-wrap"><canvas id="network-canvas" aria-label="Diagram of the one hidden layer neural network" data-i18n-aria-label="networkAria"></canvas><div class="network-tooltip" id="network-tooltip" role="status" aria-live="polite"></div><div class="network-caption"><span class="pulse-key"></span> <span data-i18n="networkCaption">Line opacity shows the output weight · hover a neuron to inspect it</span></div></div>
+            <div class="network-canvas-wrap"><canvas id="network-canvas" aria-label="Diagram of the one hidden layer neural network" data-i18n-aria-label="networkAria" tabindex="0" aria-keyshortcuts="ArrowUp ArrowDown" aria-describedby="network-caption"></canvas><div class="network-tooltip" id="network-tooltip" role="status" aria-live="polite"></div><div class="network-caption" id="network-caption"><span class="pulse-key"></span> <span data-i18n="networkCaption">Hover or focus a neuron; use arrow keys to inspect its weights.</span></div></div>
           </section>
         </div>
       </section>
 
-      <section class="explain-grid">
+      <section class="engineering-lab" id="engineering-lab">
+        <div class="engineering-heading">
+          <div><p class="eyebrow coral" data-i18n="engineeringEyebrow">03 / REAL-WORLD ADAPTATION</p><h2 data-i18n="engineeringTitle">Now add physics for the messy, real world.</h2><p data-i18n="engineeringLead">A PINN keeps the neural network’s flexible approximation, then adds a physical equation to guide learning from sparse, noisy measurements.</p></div>
+          <span class="step-number">03</span>
+        </div>
+        <section class="tool-panel active" id="heat-tool" aria-labelledby="pinn-workflow-title">
+          <div class="tool-copy"><p class="eyebrow" data-i18n="pinnEyebrow">UAT + PHYSICS · LOCAL TRAINING</p><h3 id="pinn-workflow-title" data-i18n="pinnTitle">Infer physics from observations</h3>
+            <div class="pinn-problem-tabs" role="tablist" aria-label="Physics engineering problems">
+              <button class="pinn-problem-tab active" type="button" role="tab" aria-selected="true" aria-controls="pinn-problem-burgers" data-pinn-problem="burgers" data-i18n="problemBurgersTab">Burgers flow</button>
+              <button class="pinn-problem-tab" type="button" role="tab" aria-selected="false" aria-controls="pinn-problem-heat" data-pinn-problem="heat" data-i18n="problemHeatTab">Heat conduction</button>
+              <button class="pinn-problem-tab" type="button" role="tab" aria-selected="false" aria-controls="pinn-problem-transport" data-pinn-problem="transport" data-i18n="problemTransportTab">Groundwater transport</button>
+              <button class="pinn-problem-tab" type="button" role="tab" aria-selected="false" aria-controls="pinn-problem-wave" data-pinn-problem="wave" data-i18n="problemWaveTab">Structural vibration</button>
+            </div>
+            <div class="pinn-problem-panel active" id="pinn-problem-burgers" role="tabpanel" data-pinn-problem-panel>
+              <h4 data-i18n="problemBurgersTitle">Viscous flow and parameter discovery</h4>
+              <p data-i18n="problemBurgersDescription">Recover viscosity from sparse velocity observations while enforcing nonlinear advection and diffusion.</p>
+              <p class="engineering-reference"><a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener noreferrer">Raissi et al. (2019) · inverse PDE discovery</a></p>
+              <div class="equation-card"><math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>+</mo><mi>u</mi><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mi>ν</mi><msub><mi>u</mi><mi>xx</mi></msub></mrow></math></div>
+            </div>
+            <div class="pinn-problem-panel" id="pinn-problem-heat" role="tabpanel" data-pinn-problem-panel hidden>
+              <h4 data-i18n="problemHeatTitle">Transient heat conduction</h4>
+              <p data-i18n="problemHeatDescription">Infer thermal diffusivity from transient temperature measurements while respecting the heat equation.</p>
+              <div class="equation-card"><math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><msub><mi>u</mi><mi>xx</mi></msub></mrow></math></div>
+            </div>
+            <div class="pinn-problem-panel" id="pinn-problem-transport" role="tabpanel" data-pinn-problem-panel hidden>
+              <h4 data-i18n="problemTransportTitle">Groundwater contaminant transport</h4>
+              <p data-i18n="problemTransportDescription">Estimate effective dispersion from concentration observations in a one-dimensional advection-dispersion model.</p>
+              <p class="engineering-reference"><a href="https://doi.org/10.1029/2019WR026731" target="_blank" rel="noopener noreferrer">Tartakovsky et al. (2020) · subsurface flow</a></p>
+              <div class="equation-card"><math display="block"><mrow><msub><mi>c</mi><mi>t</mi></msub><mo>+</mo><mi>v</mi><msub><mi>c</mi><mi>x</mi></msub><mo>=</mo><mi>D</mi><msub><mi>c</mi><mi>xx</mi></msub></mrow></math></div>
+            </div>
+            <div class="pinn-problem-panel" id="pinn-problem-wave" role="tabpanel" data-pinn-problem-panel hidden>
+              <h4 data-i18n="problemWaveTitle">Structural vibration and wave speed</h4>
+              <p data-i18n="problemWaveDescription">Recover wave speed from displacement samples using the one-dimensional elastic wave equation.</p>
+              <p class="engineering-reference"><a href="https://doi.org/10.1088/1742-6596/2647/19/192013" target="_blank" rel="noopener noreferrer">Yuan et al. (2024) · vibration-based damage detection</a></p>
+              <div class="equation-card"><math display="block"><mrow><msub><mi>u</mi><mi>tt</mi></msub><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mi>u</mi><mi>xx</mi></msub></mrow></math></div>
+            </div>
+            <div class="tool-controls">
+              <label><span data-i18n="pinnDataSource">Training data</span><select id="pinn-source"><option value="builtin" selected data-i18n="pinnBuiltin">Built-in benchmark</option><option value="upload" data-i18n="pinnUpload">Upload CSV</option></select></label>
+              <label class="pinn-file" id="training-file-label"><span data-i18n="pinnTrainingFile">Training CSV</span><input id="pinn-training-file" type="file" accept=".csv,text/csv" /></label>
+              <label class="pinn-file"><span data-i18n="pinnValidationFile">Validation CSV (optional)</span><input id="pinn-validation-file" type="file" accept=".csv,text/csv" /></label>
+              <label><span data-i18n="pinnValidationSplit">Validation reserve</span><select id="pinn-validation-percent"><option value="10">10%</option><option value="20" selected data-i18n="recommendedTwenty">20% · recommended</option><option value="25">25%</option><option value="30">30%</option><option value="40">40%</option></select></label>
+              <label><span data-i18n="pinnWidth">Hidden units</span><select id="pinn-width"><option>8</option><option>16</option><option>24</option><option value="32" selected data-i18n="pinnRecommendedWidth">32 · recommended</option><option>48</option></select></label>
+              <label><span data-i18n="pinnEpochs">Training epochs</span><select id="pinn-epochs"><option value="100">100</option><option value="300">300</option><option value="450">450</option><option value="800">800</option><option value="1200" selected data-i18n="pinnRecommendedEpochs">1200 · recommended</option></select></label>
+              <label><span data-i18n="pinnLearningRate">Learning rate</span><select id="pinn-learning-rate"><option value="0.001">0.001</option><option value="0.004">0.004</option><option value="0.008" selected data-i18n="pinnRecommendedRate">0.008 · recommended</option><option value="0.016">0.016</option></select></label>
+              <label><span data-i18n="activation">Activation</span><select id="pinn-activation"><option value="tanh" selected data-i18n="pinnRecommendedActivation">tanh · recommended</option><option value="sine">sine</option></select></label>
+              <label><span data-i18n="randomSeed">Random seed</span><input id="pinn-seed" type="number" min="0" max="2147483647" value="42" /></label>
+            </div>
+            <p class="tool-method" data-i18n="pinnCsvHelp">CSV columns: x,t,u (optional header). If no validation file is selected, the chosen percent is held out from training.</p>
+            <button class="train-button" id="pinn-run" type="button" data-i18n="runPinn">TRAIN INVERSE PINN</button><p class="tool-status" id="pinn-status" aria-live="polite" data-i18n="pinnReady">Load a built-in benchmark or upload your own measurements.</p>
+          </div>
+          <div class="tool-results"><div class="result-title"><div><p class="eyebrow" data-i18n="temperatureField">RECONSTRUCTED FIELD</p><h4 data-i18n="heatMapTitle">Solution u(x,t)</h4></div><span class="result-chip" id="pinn-loss">—</span></div><canvas id="heat-map" aria-label="Reconstructed solution field"></canvas><div class="sensor-key"><span><i></i><span data-i18n="sensorLocations">training observations</span></span><span class="heat-gradient"><i></i><span data-i18n="normalizedTemp">predicted solution</span></span></div><div class="engineering-metrics"><div><span id="pinn-parameter-label" data-i18n="estimatedViscosity">ESTIMATED VISCOSITY ν</span><strong id="pinn-alpha">—</strong><small data-i18n="pinnParameter">Learned PDE parameter</small></div><div><span data-i18n="validationRmseLabel">VALIDATION RMSE</span><strong id="pinn-validation-rmse">—</strong><small id="pinn-counts">—</small></div></div><p class="tool-footnote" data-i18n="pinnFootnote">A synthetic teaching benchmark; validate uploaded-data results independently before real-world use.</p></div>
+        </section>
+        <section class="application-learning pinn-learning" aria-labelledby="pinn-math-title">
+          <div class="application-learning-intro"><p class="eyebrow coral" data-i18n="pinnMathEyebrow">THE MATHEMATICS · UAT ADAPTED</p><h3 id="pinn-math-title" data-i18n="pinnMathTitle">A flexible field, guided by physics</h3><p data-i18n="pinnMathIntro">A PINN uses a neural network as a flexible approximation for an unknown field, then trains it to match measurements and obey a physical equation. This extends the UAT idea to real-world inverse problems: the physics helps guide the fit when observations are sparse or noisy.</p></div>
+          <div class="application-learning-cards">
+            <article class="walkthrough-card"><p class="eyebrow" data-i18n="pinnMathModelLabel">THE APPROXIMATOR</p><div class="equation-stack"><math display="block" class="walkthrough-equation" aria-label="The unknown field is represented by a one-hidden-layer neural network"><mrow><msub><mi>u</mi><mi>θ</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>a</mi><mi>j</mi></msub><mi>σ</mi><mo>(</mo><msub><mi>z</mi><mi>j</mi></msub><mo>)</mo></mrow></math><math display="block" class="walkthrough-equation"><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><msub><mi>w</mi><mi>j</mi></msub><mi>x</mi><mo>+</mo><msub><mi>v</mi><mi>j</mi></msub><mi>t</mi><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></math></div><p data-i18n="pinnMathModelText">The weights θ shape a candidate field across space and time. More hidden units provide more shapes to combine; training finds a useful combination from the data and the equation.</p></article>
+            <article class="walkthrough-card"><p class="eyebrow" data-i18n="pinnMathLossLabel">THE TRAINING SIGNAL</p><math display="block" class="walkthrough-equation" aria-label="Training balances robust measurement fit, physics residual, and boundary constraints"><mrow><mi>L</mi><mo>=</mo><msub><mi>λ</mi><mi>d</mi></msub><msub><mi>L</mi><mi>Huber</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>p</mi></msub><msup><mrow><mo>‖</mo><mi>R</mi><mo>‖</mo></mrow><mn>2</mn></msup><mo>+</mo><msub><mi>λ</mi><mi>b</mi></msub><msub><mi>L</mi><mi>b</mi></msub></mrow></math><p data-i18n="pinnMathLossText">Huber loss limits the influence of extreme measurement errors. The PDE residual R is the equation's leftover when we substitute the network's field; boundary terms enforce the problem's edge behavior.</p></article>
+            <article class="concept-card"><div class="concept-number">01</div><div><h3 data-i18n="pinnMathInverseTitle">Infer what you cannot see</h3><p data-i18n="pinnMathInverseText">For the Burgers example, the model learns the velocity field and viscosity together. It checks the equation at extra points between sensors, so observations and physics both shape the answer.</p></div></article>
+            <article class="concept-card"><div class="concept-number">02</div><div><h3 data-i18n="pinnMathLimitTitle">Physics guides; it does not guarantee</h3><p data-i18n="pinnMathLimitText">Robust data fitting and PDE constraints can suppress isolated noise, not recover information that was never measured. Results depend on correct equations, adequate data, and independent validation. See Raissi, Perdikaris &amp; Karniadakis (2019), <a href="https://doi.org/10.1016/j.jcp.2018.10.045" target="_blank" rel="noopener noreferrer">the original PINN framework</a>.</p></div></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="explain-grid" id="theorem">
         <div class="explain-copy"><p class="eyebrow coral" data-i18n="mathView">THE THEOREM</p><h2><span data-i18n="theoremExplainerOne">What the theorem</span><br><em data-i18n="theoremExplainerTwo">says.</em></h2><p data-i18n="mathIntroOne">A continuous function changes without jumps. Here we use the interval [−1, 1], so the input range is fixed.</p><p data-i18n="mathIntroTwo">Each hidden neuron computes one simple feature. The output layer multiplies these features by learned weights and adds them. With enough neurons, the result can be close to the target function.</p><div class="proof-note"><span class="proof-mark">∴</span><div class="proof-copy"><strong data-i18n="promiseTitle">The approximation guarantee</strong><math display="block" class="proof-math" aria-label="For every positive epsilon, there exist hidden units and weights such that the maximum error is less than epsilon" data-i18n-aria-label="proofFormulaAria"><mrow><mo>∀</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mo>∃</mo><mi>m</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>:</mo><msub><mrow><mo>‖</mo><mi>f</mi><mo>−</mo><mover><mi>f</mi><mo>^</mo></mover><mo>‖</mo></mrow><mi>∞</mi></msub><mo>&lt;</mo><mi>ε</mi></mrow></math><p data-i18n="promiseText">For any error limit ε > 0, there is a network wide enough to stay within that limit on the whole interval.</p></div></div></div>
         <div class="concept-stack">
           <div class="walkthrough-card"><div class="walkthrough-top"><p class="eyebrow" data-i18n="walkthroughEyebrow">THE FORMULA</p><span class="epsilon-badge">ε</span></div><math display="block" class="walkthrough-equation"><mrow><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>α</mi><mi>j</mi></msub><mi>σ</mi><mo>(</mo><msup><msub><mi>y</mi><mi>j</mi></msub><mi>T</mi></msup><mi>x</mi><mo>+</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>)</mo></mrow></math><p data-i18n="walkthroughText">G is the network output. Each neuron computes σ(yⱼᵀx + θⱼ), and αⱼ controls its contribution.</p></div>
@@ -144,9 +235,36 @@
         </div>
       </section>
 
+      <section class="ocr-lab" id="ocr-lab" aria-labelledby="ocr-title">
+        <div class="engineering-heading">
+          <div><p class="eyebrow coral" data-i18n="ocrEyebrow">PURE UAT APPLICATION</p><h2 id="ocr-title" data-i18n="ocrTitle">Teach a small network to read.</h2><p data-i18n="ocrLead">Draw a line or upload an image. A compact character network is trained locally in this browser from generated examples, then saved on this device.</p></div>
+          <span class="step-number">02</span>
+        </div>
+        <div class="ocr-layout">
+          <div class="ocr-input-panel">
+            <div class="ocr-toolbar"><label class="ocr-script-select"><span data-i18n="ocrModeLabel">Read mode</span><select id="ocr-mode"><option value="english" selected data-i18n="ocrModeEnglish">English</option><option value="numbers" data-i18n="ocrModeNumbers">Numbers</option></select></label><button id="ocr-clear" type="button" class="graph-reset" data-i18n="ocrClear">CLEAR CANVAS</button><label class="ocr-upload"><span data-i18n="ocrUpload">UPLOAD IMAGE</span><input id="ocr-file" type="file" accept="image/*" /></label></div>
+            <canvas id="ocr-canvas" width="800" height="240" aria-label="Draw text to recognize" data-i18n-aria-label="ocrCanvasAria"></canvas>
+            <div class="ocr-actions"><button class="train-button" id="ocr-read" type="button" data-i18n="ocrRead">READ TEXT</button><p class="tool-status" id="ocr-status" aria-live="polite" data-i18n="ocrReady">A handwriting model reads both modes. It downloads on first use; images stay on this device.</p></div>
+            <div class="ocr-result"><span class="eyebrow" data-i18n="ocrResult">RECOGNIZED TEXT</span><output id="ocr-output" aria-live="polite">—</output></div>
+          </div>
+          <aside class="ocr-notes"><h3 data-i18n="ocrHowTitle">One handwriting model, two focused modes</h3><p data-i18n="ocrHowText">The same pretrained TrOCR model reads handwritten English and numbers. In number mode, the output is restricted to digits and common numeric punctuation. Median denoising, thresholding, cropping, and upscaling help suppress background noise before recognition. Clear, separated writing works best; check uncertain results.</p><p class="tool-footnote" data-i18n="ocrPrivacy">The quantized model downloads about 65 MB on first use and is cached by the browser. Recognition runs on this device; the image is never sent to an inference API.</p></aside>
+        </div>
+        <section class="application-learning" aria-labelledby="ocr-math-title">
+          <div class="application-learning-intro"><p class="eyebrow coral" data-i18n="ocrMathEyebrow">02 / DIRECT APPLICATION</p><h3 id="ocr-math-title" data-i18n="ocrMathTitle">The UAT idea, put to work: pixels to text</h3><p data-i18n="ocrMathIntro">This is the direct application in our learning chain: a neural network approximates a mapping from an image I to a text sequence y. The UAT explains why a network can represent such a mapping; training data teach it the patterns. The theorem guarantees capacity, not correct reading.</p></div>
+          <div class="application-learning-cards">
+            <article class="walkthrough-card"><p class="eyebrow" data-i18n="ocrMathFormulaLabel">THE DECODING RULE</p><div class="ocr-decode-equation" role="math" aria-label="The recognized text is the most probable text sequence given the input image" data-i18n-aria-label="ocrMathFormulaAria"><span class="ocr-symbol">ŷ</span><span>=</span><span class="ocr-operator">arg max<sub>y ∈ Σ*</sub></span><span class="ocr-probability">P(y | I)</span></div><div class="ocr-sequence-diagram" aria-hidden="true"><span><b>I</b><small data-i18n="ocrDiagramImage">image</small></span><i>→</i><span><b>f<sub>θ</sub></b><small data-i18n="ocrDiagramModel">recognizer</small></span><i>→</i><span><b>ŷ</b><small data-i18n="ocrDiagramText">text</small></span></div><p data-i18n="ocrMathFormulaText">I is the image, y is a possible text sequence, and ŷ is the sequence the model considers most likely. The recognizer reads the line as a whole, not as isolated character scores.</p></article>
+            <article class="concept-card"><div class="concept-number">01</div><div><h3 data-i18n="ocrMathNetworkTitle">Features become a vocabulary</h3><p data-i18n="ocrMathNetworkText">Early computations respond to edges and curves; later ones combine them into character patterns. Training adjusts the weights from examples, while image cleanup reduces distracting specks.</p></div></article>
+            <article class="concept-card"><div class="concept-number">02</div><div><h3 data-i18n="ocrMathLimitTitle">A theorem is not an accuracy score</h3><p data-i18n="ocrMathLimitText">UAT is an existence result about approximation capacity, not a promise that every handwriting style will be read correctly. We focus on English and numbers rather than claim comparable Ukrainian handwriting quality.</p></div></article>
+          </div>
+        </section>
+      </section>
+
       <footer class="footer"><span data-i18n="footerTitle">THE UNIVERSAL APPROXIMATOR</span><span data-i18n="footerMade">2026</span></footer>
     </main>
   </div>
   <script src="app.js"></script>
+  <script src="pinn.js"></script>
+  <script src="engineering.js"></script>
+  <script src="ocr.js"></script>
 </body>
 </html>
