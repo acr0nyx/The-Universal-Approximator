@@ -9,10 +9,31 @@
   let pinnRunId = 0;
   let customActivation = false;
   let lastHeat = null;
+  // Standard scientific colormaps
+  const rdbu = ['#053061','#2166ac','#4393c3','#92c5de','#d1e5f0','#f7f7f7','#fddbc7','#f4a582','#d6604d','#b2182b','#67001f'];
+  const colormaps = {
+    burgers: rdbu,
+    wave: rdbu,
+    heat: ['#000004','#1b0c41','#4a0c6b','#781c6d','#a52c60','#cf4446','#ed6925','#fb9b06','#f7d13d','#fcffa4'],
+    transport: ['#440154','#482878','#3e4989','#31688e','#26828e','#1f9e89','#35b779','#6ece58','#b5de2b','#fde725']
+  };
+  const scaleBar = $('.heat-gradient i');
+  const scaleMin = document.createElement('b');
+  const scaleMax = document.createElement('b');
+  scaleBar.before(scaleMin);
+  scaleBar.after(scaleMax);
+  function updateScale(problem, lo, hi) {
+    scaleBar.style.background = `linear-gradient(90deg, ${colormaps[problem].join(',')})`;
+    scaleBar.style.width = '110px';
+    scaleMin.textContent = lo === undefined ? '' : lo.toFixed(2);
+    scaleMax.textContent = hi === undefined ? '' : hi.toFixed(2);
+  }
+  updateScale(selectedProblem);
   problemTabs.forEach((tab) => tab.addEventListener('click', () => {
     selectedProblem = tab.dataset.pinnProblem;
     pinnRunId += 1;
     lastHeat = null;
+    updateScale(selectedProblem);
     heatCanvas.getContext('2d').clearRect(0, 0, heatCanvas.width, heatCanvas.height);
     $('#pinn-loss').textContent = '—';
     $('#pinn-alpha').textContent = '—';
@@ -52,8 +73,13 @@
       const p=Math.max(0,Math.min(values.length-1,position)),i=Math.floor(p),j=Math.min(values.length-1,i+1);
       return [i,j,p-i];
     };
-    const lo=Math.min(...result.field.map(p=>p.u)),hi=Math.max(...result.field.map(p=>p.u)),range=hi-lo||1;
-    const image=ctx.createImageData(w,h),stops=[[245,247,248],[220,227,232],[108,122,141],[240,100,82]];
+    const problem=colormaps[result.problem]?result.problem:'burgers';
+    let lo=Math.min(...result.field.map(p=>p.u)),hi=Math.max(...result.field.map(p=>p.u));
+    // Diverging maps keep zero in the middle (white)
+    if(colormaps[problem]===rdbu){const limit=Math.max(Math.abs(lo),Math.abs(hi))||1;lo=-limit;hi=limit;}
+    const range=hi-lo||1;
+    updateScale(problem,lo,hi);
+    const image=ctx.createImageData(w,h),stops=colormaps[problem].map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
     for(let py=0;py<h;py++)for(let px=0;px<w;px++){
       const [x0,x1,xf]=sample(xs,px/Math.max(1,w-1)*(xs.length-1));
       const [t0,t1,tf]=sample(ts,(1-py/Math.max(1,h-1))*(ts.length-1));
@@ -66,9 +92,12 @@
     ctx.fillStyle='#fff';ctx.strokeStyle='#172b42';ctx.lineWidth=1.5*dpr;
     const observations=result.training||[],stride=Math.max(1,Math.ceil(observations.length/600));
     observations.filter((_point,index)=>index%stride===0).forEach(p=>{const x=(p.x-xs[0])/(xs[xs.length-1]-xs[0])*w,y=(1-(p.t-ts[0])/(ts[ts.length-1]-ts[0]))*h;ctx.beginPath();ctx.arc(x,y,2.4*dpr,0,2*Math.PI);ctx.fill();ctx.stroke();});
-    ctx.font=`${10*dpr}px "DM Mono", monospace`;ctx.fillStyle='#172b42';
-    ctx.fillText(`t = ${ts[ts.length-1].toFixed(2)}`,7*dpr,13*dpr);
-    ctx.fillText(`x = ${xs[0].toFixed(2)}`,7*dpr,h-7*dpr);ctx.textAlign='right';ctx.fillText(`x = ${xs[xs.length-1].toFixed(2)}`,w-7*dpr,h-7*dpr);ctx.textAlign='left';
+    ctx.font=`${10*dpr}px "DM Mono", monospace`;
+    const label=(text,x,y)=>{const width=ctx.measureText(text).width;ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(x-3*dpr,y-10*dpr,width+6*dpr,14*dpr);ctx.fillStyle='#172b42';ctx.fillText(text,x,y);};
+    const right=`x = ${xs[xs.length-1].toFixed(2)}`;
+    label(`t = ${ts[ts.length-1].toFixed(2)}`,7*dpr,13*dpr);
+    label(`x = ${xs[0].toFixed(2)}`,7*dpr,h-7*dpr);
+    label(right,w-7*dpr-ctx.measureText(right).width,h-7*dpr);
   }
   function busy(button, status, key) { button.disabled=true; status.dataset.i18n=key; status.textContent=window.uaTranslate ? window.uaTranslate(key) : key; }
   function finish(button) { button.disabled=false; }

@@ -1843,3 +1843,28 @@ input[type=range] { color: var(--muted); }
   .ocr-decode-equation { gap: 8px; padding: 16px 8px; font-size: clamp(18px, 5vw, 25px); }
   .ocr-sequence-diagram { padding: 11px 8px; }
 }
+/* Azure for the network output; coral rule on every metric card */
+:root { --azure: #0a8fdc; }
+.model-line, .inspector-values .model-line, .inspector-swatch.model-line { background: var(--azure); }
+.network-equation .node-blue { color: var(--azure); }
+.metric-card::before, .metric-card:nth-child(n)::before { background: var(--coral); }
+/* OCR softmax formula */
+.ocr-softmax { margin-bottom: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.ocr-softmax-formula { margin: 14px 0; padding: 14px 8px; font-size: 22px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.ocr-softmax ul { margin: 0; padding-left: 18px; }
+.ocr-softmax li { margin-bottom: 8px; }
+.ocr-softmax li math { color: var(--ink); margin-right: 4px; }
+
+.formula-ribbon { border-left-color: var(--coral); }
+.proof-math, .proof-math * { color: var(--ink); }
+.spark-fit { stroke: var(--azure); }
+.theorem-foot .math-chip[data-i18n="enoughUnits"] { background: #d9efff; color: #075985; }
+
+/* OCR cards: softmax across the full width, notes 01 and 02 side by side below */
+[aria-labelledby="ocr-math-title"] .application-learning-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+[aria-labelledby="ocr-math-title"] .application-learning-cards > .walkthrough-card { grid-column: 1 / -1; }
+[aria-labelledby="ocr-math-title"] .application-learning-cards > .concept-card { grid-column: auto; grid-row: auto; margin: 0; }
+@media (max-width: 760px) { [aria-labelledby="ocr-math-title"] .application-learning-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* Header background spans the whole window, so the page tint does not show at its sides */
+.topbar { background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }

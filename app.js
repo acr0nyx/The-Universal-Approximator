@@ -621,6 +621,12 @@
     const note = $('#chart-note');
     if (note) note.textContent = tr('chartNote').replace('{samples}', String(state.samples));
   }
+  Object.assign(translations.en, { ocrEqAnswer:'Answer', ocrEqBest:'the most probable text for this image', ocrEqExample:'Example (illustrative numbers): an image of the word “cat”', ocrEqChosen:'chosen', ocrMathFormulaText:'The model estimates how well different texts match the image and picks the most likely one. TrOCR looks at the whole image and writes the text piece by piece.' });
+  Object.assign(translations.uk, { ocrEqAnswer:'Відповідь', ocrEqBest:'найімовірніший текст для цього зображення', ocrEqExample:'Приклад (умовні числа): на зображенні слово «cat»', ocrEqChosen:'обрано', ocrMathFormulaText:'Модель оцінює, наскільки різні варіанти тексту відповідають зображенню, і обирає найімовірніший. TrOCR бачить усе зображення й формує текст частинами, одну за одною.' });
+  Object.assign(translations.en, {"ocrMathFormulaLabel": "SOFTMAX: PROBABILITY OF EACH OPTION", "ocrSoftIntro": "At each step, softmax turns the model’s scores into the probability pᵢ of each possible next token (a character or part of a word), i = 1, …, K:", "ocrSoftP": "the predicted probability that option i comes next.", "ocrSoftScore": "the raw score of option i: the feature vector x (computed from the image and the text so far) is multiplied by the weights wᵢ, then the bias bᵢ is added.", "ocrSoftExp": "the exponential function, which makes every score positive.", "ocrSoftSum": "the sum over all K options. Dividing by it makes the probabilities add up to 1.", "ocrMathFormulaText": "TrOCR builds the text token by token, using these probabilities to choose what comes next."});
+  Object.assign(translations.uk, {"ocrMathFormulaLabel": "SOFTMAX: ЙМОВІРНІСТЬ КОЖНОГО ВАРІАНТА", "ocrSoftIntro": "На кожному кроці softmax перетворює оцінки моделі на ймовірність pᵢ кожного можливого наступного токена (символу або частини слова), i = 1, …, K:", "ocrSoftP": "прогнозована ймовірність того, що наступним буде варіант i.", "ocrSoftScore": "початкова оцінка варіанта i: вектор ознак x (обчислений за зображенням і вже розпізнаним текстом) множиться на ваги wᵢ, після чого додається зсув bᵢ.", "ocrSoftExp": "експонента, завдяки якій кожна оцінка стає додатною.", "ocrSoftSum": "сума за всіма K варіантами. Після ділення на неї всі ймовірності в сумі дають 1.", "ocrMathFormulaText": "TrOCR формує текст токен за токеном і за цими ймовірностями обирає, що буде далі."});
+  translations.en.navLab = 'EXPERIMENT';
+  translations.uk.navLab = 'ЕКСПЕРИМЕНТ';
   function applyLanguage(next) { language = next; document.documentElement.lang = language; document.title = tr('pageTitle'); document.querySelectorAll('[data-i18n]').forEach((el) => { const key = el.dataset.i18n; el[key === 'keyboardHint' ? 'innerHTML' : 'textContent'] = tr(key); }); document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => el.setAttribute('aria-label', tr(el.dataset.i18nAriaLabel))); const button=$('#language-toggle'); button.innerHTML=language==='en'?'<b>EN</b> <span>/</span> UA':'EN <span>/</span> <b>UA</b>'; button.setAttribute('aria-pressed', String(language==='uk')); button.setAttribute('aria-label', language==='en'?'Switch to Ukrainian':'Перемкнути українською'); renderUatFormula(); if(state.model)renderAll(); }
 
   function renderUatFormula() {
@@ -1112,8 +1118,8 @@
     const sample=[];for(let i=0;i<161;i++){const x=left+(right-left)*i/160;sample.push({x,y:targetAt(x),model:predict(x)});}
     const values=sample.flatMap(point=>[point.y,point.model]).filter(Number.isFinite);let lo=Math.min(-1,...values),hi=Math.max(1,...values);const margin=Math.max((hi-lo)*.12,.08);lo-=margin;hi+=margin;const X=x=>pad.l+(x-left)/(right-left)*cw,Y=y=>pad.t+(hi-y)/(hi-lo)*ch;
     ctx.strokeStyle='#dce3e8';ctx.lineWidth=1;for(let i=0;i<=4;i++){const ratio=i/4,x=pad.l+ratio*cw;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();const y=pad.t+ratio*ch;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();}
-    const line=(color,get)=>{ctx.beginPath();let pen=false;sample.forEach((point)=>{const v=get(point);if(!Number.isFinite(v)){pen=false;return;}const xx=X(point.x),yy=Y(v);pen?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);pen=true;});ctx.strokeStyle=color;ctx.lineWidth=2.3;ctx.lineJoin='round';ctx.stroke();};line('#f06452',point=>point.y);line('#6c7a8d',point=>point.model);
-    if(state.cursorX>=left&&state.cursorX<=right){const x=X(state.cursorX),target=targetAt(state.cursorX),model=predict(state.cursorX);ctx.setLineDash([4,4]);ctx.strokeStyle='#6c7a8d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.setLineDash([]);[[target,'#f06452'],[model,'#6c7a8d']].forEach(([value,color])=>{if(!Number.isFinite(value))return;ctx.fillStyle='#fff';ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,Y(value),4.5,0,Math.PI*2);ctx.fill();ctx.stroke();});}
+    const line=(color,get)=>{ctx.beginPath();let pen=false;sample.forEach((point)=>{const v=get(point);if(!Number.isFinite(v)){pen=false;return;}const xx=X(point.x),yy=Y(v);pen?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);pen=true;});ctx.strokeStyle=color;ctx.lineWidth=2.3;ctx.lineJoin='round';ctx.stroke();};line('#f06452',point=>point.y);line('#0a8fdc',point=>point.model);
+    if(state.cursorX>=left&&state.cursorX<=right){const x=X(state.cursorX),target=targetAt(state.cursorX),model=predict(state.cursorX);ctx.setLineDash([4,4]);ctx.strokeStyle='#6c7a8d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.setLineDash([]);[[target,'#f06452'],[model,'#0a8fdc']].forEach(([value,color])=>{if(!Number.isFinite(value))return;ctx.fillStyle='#fff';ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,Y(value),4.5,0,Math.PI*2);ctx.fill();ctx.stroke();});}
     $('#axis-left').textContent=numberLabel(left);$('#axis-center').textContent=numberLabel((left+right)/2);$('#axis-right').textContent=numberLabel(right);updateInspector();
   }
   function drawNetwork() {
@@ -1150,14 +1156,14 @@
       ctx.moveTo(xs[0] + 9, yInput);
       ctx.lineTo(xs[1] - 9, yHidden(index));
       ctx.stroke();
-      ctx.strokeStyle = `rgba(108,122,141,${isDimmed ? .06 : opacity})`;
+      ctx.strokeStyle = `rgba(10,143,220,${isDimmed ? .06 : opacity})`;
       ctx.beginPath();
       ctx.moveTo(xs[1] + 9, yHidden(index));
       ctx.lineTo(xs[2] - 9, yInput);
       ctx.stroke();
     }
 
-    [[xs[0], yInput, 8, '#6c7a8d'], [xs[2], yInput, 10, '#dce3e8']].forEach(([x, y, radius, color]) => {
+    [[xs[0], yInput, 8, '#6c7a8d'], [xs[2], yInput, 10, '#0a8fdc']].forEach(([x, y, radius, color]) => {
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
